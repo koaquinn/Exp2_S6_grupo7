@@ -1,0 +1,23 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: consumidor-json
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:hospital}
+    password: ${SPRING_RABBITMQ_PASSWORD:hospital123}
+    virtual-host: /
+  jackson:
+    serialization:
+      indent-output: true
+      write-dates-as-timestamps: false
+
+app:
+  directorio-salida: ${APP_DIRECTORIO_SALIDA:data/alertas}
+
+logging:
+  level:
+    com.hospital.json: INFO

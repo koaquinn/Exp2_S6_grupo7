@@ -1,0 +1,28 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: productor-resumen
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:hospital}
+    password: ${SPRING_RABBITMQ_PASSWORD:hospital123}
+    virtual-host: /
+
+app:
+  exchange: hospital.signos
+  intervalo-ms: ${APP_INTERVALO_MS:300000}
+  delay-inicial-ms: ${APP_DELAY_INICIAL_MS:15000}
+  pacientes:
+    - PAC-001
+    - PAC-002
+  tipos-signo:
+    - FRECUENCIA_CARDIACA
+    - SPO2
+    - TEMPERATURA
+
+logging:
+  level:
+    com.hospital.resumen: INFO

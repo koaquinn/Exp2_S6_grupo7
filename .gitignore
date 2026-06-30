@@ -1,0 +1,31 @@
+# Compilados Java / Maven
+target/
+*.class
+
+# Empaquetados
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Logs y temporales
+*.log
+logs/
+
+# Archivos .json generados por el Consumidor 2 (evidencia en runtime)
+data/alertas/
+*.local
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Wallet / credenciales (no versionar secretos reales)
+wallet/
+*.env.local

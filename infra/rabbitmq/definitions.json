@@ -1,0 +1,86 @@
+{
+  "rabbit_version": "3.13.0",
+  "rabbitmq_version": "3.13.0",
+  "users": [
+    {
+      "name": "hospital",
+      "password_hash": "kI3GCgeL0ZAfdU3Z8hYO6k2Ce/RUnkUBAUujJvXzFQwVLTzt",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": ["administrator"]
+    }
+  ],
+  "vhosts": [
+    { "name": "/" }
+  ],
+  "permissions": [
+    {
+      "user": "hospital",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "parameters": [],
+  "policies": [],
+  "exchanges": [
+    {
+      "name": "hospital.signos",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "alertas.oracle.q",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "alertas.json.q",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "resumenes.q",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "hospital.signos",
+      "vhost": "/",
+      "destination": "alertas.oracle.q",
+      "destination_type": "queue",
+      "routing_key": "alerta.#",
+      "arguments": {}
+    },
+    {
+      "source": "hospital.signos",
+      "vhost": "/",
+      "destination": "alertas.json.q",
+      "destination_type": "queue",
+      "routing_key": "alerta.#",
+      "arguments": {}
+    },
+    {
+      "source": "hospital.signos",
+      "vhost": "/",
+      "destination": "resumenes.q",
+      "destination_type": "queue",
+      "routing_key": "resumen.#",
+      "arguments": {}
+    }
+  ]
+}

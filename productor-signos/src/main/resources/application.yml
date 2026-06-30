@@ -1,0 +1,40 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: productor-signos
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:hospital}
+    password: ${SPRING_RABBITMQ_PASSWORD:hospital123}
+    virtual-host: /
+
+app:
+  exchange: hospital.signos
+  umbrales:
+    FRECUENCIA_CARDIACA:
+      min: 60
+      max: 100
+      unidad: lpm
+    SPO2:
+      min: 90
+      max: 100
+      unidad: "%"
+    TEMPERATURA:
+      min: 36.0
+      max: 37.5
+      unidad: "C"
+    PRESION_SISTOLICA:
+      min: 90
+      max: 140
+      unidad: mmHg
+    FRECUENCIA_RESPIRATORIA:
+      min: 12
+      max: 20
+      unidad: rpm
+
+logging:
+  level:
+    com.hospital.signos: INFO
