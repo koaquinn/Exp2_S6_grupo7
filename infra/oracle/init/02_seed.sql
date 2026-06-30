@@ -1,7 +1,3 @@
--- ============================================================================
--- Datos de ejemplo (opcional) para validar consultas y la demo en Postman.
--- ============================================================================
-
 ALTER SESSION SET CONTAINER = XEPDB1;
 
 INSERT INTO hospital.alertas (paciente_id, tipo_signo, valor, unidad, umbral_min, umbral_max, severidad, mensaje)
